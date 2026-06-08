@@ -81,7 +81,11 @@ ep01-main-scene.prompt.md
 ep01-main-scene.png
 ```
 
-실제 최종 이미지는 `imagegen_requests.jsonl` 또는 `codex_imagegen.todo.md`의 프롬프트를 Codex 내장 `image_gen`으로 생성한 뒤 같은 `targetImagePath`에 복사합니다.
+중요: `scripts/drama_image_package.py`는 실제 AI 이미지를 생성하지 않습니다. 이 스크립트는 프롬프트 파일, manifest, `imagegen_requests.jsonl`, `codex_imagegen.todo.md`, 검증용 mock PNG를 만드는 패키지 생성기입니다.
+
+실제 최종 이미지는 활성 Codex 에이전트가 `imagegen_requests.jsonl` 또는 `codex_imagegen.todo.md`의 각 프롬프트를 Codex built-in `image_gen` tool로 생성한 뒤 같은 `targetImagePath`에 복사해야 합니다. 사용자가 mock/dry-run을 요청하지 않았는데 텍스트 파일만 생성되면 완료가 아닙니다.
+
+Codex App이 아닌 표면이거나 현재 에이전트에게 built-in `image_gen` tool이 없으면 실제 이미지 생성은 불가능합니다. 이 경우 에이전트는 이미지 생성 미완료를 명시해야 합니다.
 
 ## AI 설치 프롬프트
 
@@ -105,6 +109,5 @@ python3 -m py_compile scripts/drama_image_package.py tests/test_drama_image_pack
 ## 요구 사항
 
 - Python 3.10 이상 권장
-- Codex 내장 `image_gen`은 실제 이미지 생성 시 사용
+- Codex built-in `image_gen` tool은 실제 이미지 생성 시 필수
 - `OPENAI_API_KEY`는 기본 설치와 mock 검증에는 필요하지 않음
-

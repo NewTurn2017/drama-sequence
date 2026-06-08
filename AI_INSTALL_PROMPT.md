@@ -4,6 +4,8 @@ You are an autonomous coding agent installing the `drama-sequence` Codex skill.
 
 Goal: install the repository as a local Codex skill so the user can generate K-drama scenario packages with matching scene prompt and image files.
 
+Important runtime boundary: `scripts/drama_image_package.py` does not call the built-in image generator. It only creates prompt files, manifests, imagegen request files, TODO files, and optional mock PNGs. If the user asks for real images, the active Codex agent must call the built-in `image_gen` tool once per scene and copy the generated PNG into each `targetImagePath`. Do not mark a real-image request complete after text-only package generation.
+
 Repository:
 
 ```text
@@ -38,10 +40,10 @@ Success criteria:
 - `~/.codex/skills/drama-sequence/SKILL.md` or `%USERPROFILE%\.codex\skills\drama-sequence\SKILL.md` exists.
 - `scripts/drama_image_package.py` is installed with the skill.
 - A smoke package can produce same-stem `.prompt.md` and `.png` scene files.
+- For real-image requests, each final `.png` must come from built-in `image_gen`, unless the user explicitly requested mock/dry-run output.
 
 Credit line to preserve in README and derivative docs:
 
 ```text
 여승호(우주먼지)
 ```
-

@@ -184,6 +184,14 @@ desaturated teal shadows, warm amber highlights. ARRI Alexa tone.
 
 목표는 각 씬마다 **같은 파일명 stem**으로 프롬프트와 이미지가 함께 저장되는 영상 제작 준비 폴더를 만드는 것이다.
 
+중요: `scripts/drama_image_package.py`는 **이미지 생성기가 아니라 패키지 생성기**다. 이 스크립트는 프롬프트, manifest, 요청 목록, 검증용 mock PNG만 만든다. 실제 AI 이미지는 활성 Codex 에이전트가 `imagegen` 스킬의 built-in `image_gen` tool을 직접 호출해서 만들어야 한다.
+
+사용자가 "이미지까지 생성"을 요청한 경우 완료 조건은 아래 둘 중 하나다.
+- 실제 이미지 생성: 각 씬마다 built-in `image_gen` tool을 1회씩 호출하고, 생성된 PNG를 같은 stem의 `targetImagePath`로 복사한다.
+- 명시적 dry-run/mock 요청: 사용자가 mock/dry-run을 요구한 경우에만 `--mock-images` PNG로 완료할 수 있다.
+
+사용자가 mock/dry-run을 말하지 않았는데 텍스트 파일만 만들고 멈추면 실패다.
+
 ### 산출물 구조
 
 기본 출력 위치는 `output/drama-sequence/<slug>/` 이다.
@@ -242,12 +250,15 @@ python3 scripts/drama_image_package.py package \
 
 ### Codex 내장 imagegen 병렬 실행 규칙
 
-실제 최종 이미지가 필요하면 `imagegen_requests.jsonl`의 각 줄을 독립 작업으로 취급한다.
+실제 최종 이미지가 필요하면 `imagegen_requests.jsonl`의 각 줄을 독립 작업으로 취급한다. 이 단계는 Python 스크립트가 대신할 수 없고, 반드시 활성 Codex 에이전트가 built-in `image_gen` tool call을 수행해야 한다.
 
 1. 각 요청의 `prompt`를 Codex 내장 `image_gen` tool에 전달한다.
 2. 생성된 이미지를 요청의 `targetImagePath`로 복사하거나 이동한다.
 3. 같은 stem의 `.prompt.md` 파일이 이미 존재해야 한다.
 4. 모든 요청이 끝나면 `manifest.json`의 각 `imagePath`가 실제 파일인지 확인한다.
+5. 최종 답변에는 저장된 이미지 경로를 씬별로 보고한다.
+
+Codex App이 아닌 환경, 또는 현재 모델/표면에 built-in `image_gen` tool이 없으면 실제 이미지 생성은 불가능하다. 이 경우 텍스트만 생성했다고 완료 처리하지 말고, "`image_gen` built-in tool이 없는 표면이라 이미지 생성은 미완료"라고 보고한다.
 
 여러 씬은 서로 독립이므로 Codex native subagents로 나누어 병렬 생성할 수 있다. 단, 각 subagent는 자신에게 배정된 `targetImagePath`만 소유하고 다른 씬 파일을 수정하지 않는다.
 
@@ -275,6 +286,7 @@ STEP 4가 완료되려면 아래가 모두 참이어야 한다.
 
 - [ ] `manifest.json`이 생성되어 모든 씬을 참조한다.
 - [ ] 각 씬 폴더에 같은 stem의 `.prompt.md`와 `.png`가 있다.
+- [ ] 사용자가 mock/dry-run을 요청하지 않았다면 `.png`는 built-in `image_gen`으로 생성한 실제 이미지다.
 - [ ] `imagegen_requests.jsonl`의 `targetImagePath`가 실제 이미지 경로와 일치한다.
 - [ ] `codex_imagegen.todo.md`가 남아 있어 실제 built-in `imagegen` 생성 절차를 재현할 수 있다.
 - [ ] `python3 -m unittest discover -s tests`가 통과한다.

@@ -51,6 +51,18 @@ def read_jsonl_objects(path: Path) -> list[dict[str, object]]:
 
 
 class DramaImagePackageTest(unittest.TestCase):
+    def test_skill_documents_real_image_generation_boundary(self) -> None:
+        skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+        ai_prompt_text = (ROOT / "AI_INSTALL_PROMPT.md").read_text(encoding="utf-8")
+
+        for text in (skill_text, readme_text, ai_prompt_text):
+            self.assertIn("image_gen", text)
+            self.assertIn("mock", text.lower())
+        self.assertIn("실제 AI 이미지는 활성 Codex 에이전트가", skill_text)
+        self.assertIn("텍스트 파일만 만들고 멈추면 실패", skill_text)
+        self.assertIn("does not call the built-in image generator", ai_prompt_text)
+
     def test_sample_package_writes_matching_prompt_and_png_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "package"
