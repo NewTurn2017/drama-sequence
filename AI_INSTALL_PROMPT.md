@@ -2,9 +2,9 @@
 
 You are an autonomous coding agent installing the `drama-sequence` Codex skill.
 
-Goal: install the repository as a local Codex skill so the user can generate K-drama scenario packages with matching scene prompt and image files.
+Goal: install the repository as a local Codex skill so the user can generate K-drama character sheets first, then create a requested episode storyboard as one 16:9 image with six detailed panels, Korean dialogue captions, and consistent characters.
 
-Important runtime boundary: `scripts/drama_image_package.py` does not call the built-in image generator. It only creates prompt files, manifests, imagegen request files, TODO files, and optional mock PNGs. If the user asks for real images, the active Codex agent must call the built-in `image_gen` tool once per scene and copy the generated PNG into each `targetImagePath`. Do not mark a real-image request complete after text-only package generation.
+Important runtime boundary: `scripts/drama_image_package.py` does not call the built-in image generator. It only creates character sheet prompts, storyboard prompts, manifests, imagegen request files, TODO files, and optional mock PNGs. If the user asks for real images, the active Codex agent must call the built-in `image_gen` tool for each `character_sheet` request first. Before a `storyboard` request, inspect each listed `characterSheetRefs` image with `view_image`, then call the built-in `image_gen` tool for the storyboard and copy the generated PNG into `targetImagePath`. Do not mark a real-image request complete after text-only package generation.
 
 Repository:
 
@@ -32,15 +32,16 @@ Required actions:
 Post-install smoke command:
 
 ```bash
-python3 scripts/drama_image_package.py package --sample --scene-limit 2 --out output/drama-sequence/smoke --mock-images --force
+python3 scripts/drama_image_package.py package --sample --episode 1 --out output/drama-sequence/smoke --mock-images --force
 ```
 
 Success criteria:
 
 - `~/.codex/skills/drama-sequence/SKILL.md` or `%USERPROFILE%\.codex\skills\drama-sequence\SKILL.md` exists.
 - `scripts/drama_image_package.py` is installed with the skill.
-- A smoke package can produce same-stem `.prompt.md` and `.png` scene files.
-- For real-image requests, each final `.png` must come from built-in `image_gen`, unless the user explicitly requested mock/dry-run output.
+- A smoke package can produce same-stem `.prompt.md` and `.png` files for character sheets and a requested episode storyboard.
+- For real-image requests, every character sheet final `.png` must come from built-in `image_gen`, unless the user explicitly requested mock/dry-run output.
+- For real-image requests, each storyboard must be generated after loading the referenced character sheet images and must be saved to its `targetImagePath`.
 
 Credit line to preserve in README and derivative docs:
 

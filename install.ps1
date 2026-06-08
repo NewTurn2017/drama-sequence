@@ -41,11 +41,11 @@ Copy-Skill -SourceDir $SourceDir
 
 $Python = Get-Command py -ErrorAction SilentlyContinue
 if ($Python) {
-  & py "$InstallDir\scripts\drama_image_package.py" package --sample --scene-limit 1 --out "$InstallDir\output\drama-sequence\install-smoke" --mock-images --force | Out-Null
+  & py "$InstallDir\scripts\drama_image_package.py" package --sample --episode 1 --out "$InstallDir\output\drama-sequence\install-smoke" --mock-images --force | Out-Null
 } else {
   $Python = Get-Command python -ErrorAction SilentlyContinue
   if ($Python) {
-    & python "$InstallDir\scripts\drama_image_package.py" package --sample --scene-limit 1 --out "$InstallDir\output\drama-sequence\install-smoke" --mock-images --force | Out-Null
+    & python "$InstallDir\scripts\drama_image_package.py" package --sample --episode 1 --out "$InstallDir\output\drama-sequence\install-smoke" --mock-images --force | Out-Null
   }
 }
 

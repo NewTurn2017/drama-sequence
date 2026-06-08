@@ -99,34 +99,46 @@ Shallow depth of field, everything else dissolved into bokeh.
 
 ---
 
-## 3컷 카메라 시퀀스 공식
+## 6패널 15초 카메라 시퀀스 공식
 
 **공식 A — 감정 점층 (가장 기본)**
 ```
-CUT 1: Wide establishing shot (상황 설정)
-CUT 2: OTS or Medium shot (관계 설정)
-CUT 3: ECU + slow pull-back (감정 정점 + 여운)
+PANEL 1: Wide establishing shot (상황 설정)
+PANEL 2: Medium action shot (첫 행동)
+PANEL 3: OTS or reaction shot (반응/오해)
+PANEL 4: Close-up or handheld two-shot (감정 상승)
+PANEL 5: ECU on face, hand, or prop (핵심 대사)
+PANEL 6: Wide pull-back or reflective frame (여운/훅)
 ```
 
 **공식 B — 충돌 시퀀스**
 ```
-CUT 1: Wide two-shot (두 인물 같은 프레임)
-CUT 2: 교차 클로즈업 A → B → A (핸드헬드)
-CUT 3: ECU 얼굴 하나 + 긴 침묵 (고정 샷)
+PANEL 1: Wide two-shot (두 인물 같은 프레임)
+PANEL 2: Push-in on the first provocation
+PANEL 3: Reverse OTS reaction
+PANEL 4: Handheld crossed close-ups
+PANEL 5: ECU 얼굴 하나 + 짧은 핵심 대사
+PANEL 6: 고정 샷 + 긴 침묵
 ```
 
 **공식 C — 스포츠/액션**
 ```
-CUT 1: Wide action shot + slow motion (상황 설정)
-CUT 2: POV + 슬로모션 클로즈업 (몰입)
-CUT 3: Reaction shot ECU → Wide reveal (결과 + 여운)
+PANEL 1: Wide action shot (상황 설정)
+PANEL 2: POV movement frame (몰입)
+PANEL 3: Slow-motion close-up (위험/기대)
+PANEL 4: Reaction shot ECU (감정 상승)
+PANEL 5: Impact or choice frame (결과)
+PANEL 6: Wide reveal (여운/다음 훅)
 ```
 
 **공식 D — 로맨틱 설렘**
 ```
-CUT 1: 슬로 푸시인 (한 명이 다른 한 명을 발견)
-CUT 2: OTS → 역 OTS 반전 (서로 바라보기)
-CUT 3: 두 인물 같은 프레임 + Crane pull-back (결말 여운)
+PANEL 1: 슬로 푸시인 (한 명이 다른 한 명을 발견)
+PANEL 2: OTS 시선 교환
+PANEL 3: 역 OTS 반전
+PANEL 4: 손/소품/거리감 클로즈업
+PANEL 5: 두 인물 같은 프레임 + 짧은 핵심 대사
+PANEL 6: Crane pull-back 또는 창 반사 프레임 (결말 여운)
 ```
 
 ---

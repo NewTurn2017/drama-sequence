@@ -39,7 +39,7 @@ main() {
   if command -v python3 >/dev/null 2>&1; then
     python3 "$INSTALL_DIR/scripts/drama_image_package.py" package \
       --sample \
-      --scene-limit 1 \
+      --episode 1 \
       --out "$INSTALL_DIR/output/drama-sequence/install-smoke" \
       --mock-images \
       --force >/dev/null
@@ -50,4 +50,3 @@ main() {
 }
 
 main "$@"
-

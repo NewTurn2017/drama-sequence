@@ -1,6 +1,6 @@
 # Drama Sequence Codex Skill
 
-K-드라마 시나리오를 8화 구조, Seedance 2.0 15초 3컷 프롬프트, 대사 타임코드, 씬별 이미지 패키지까지 정리하는 Codex 전용 스킬입니다.
+K-드라마 숏폼 제작을 위해 출연 캐릭터별 캐릭터 시트를 먼저 만들고, 그 시트를 참조해 사용자가 원하는 에피소드의 15초 장면을 한 장의 16:9 6컷 스토리보드 이미지로 구성하는 Codex 전용 스킬입니다.
 
 제작 및 배포 크레딧: **여승호(우주먼지)**
 
@@ -48,7 +48,7 @@ Codex에서 드라마 기획을 요청할 때 이 스킬이 활성화되도록 �
 예:
 
 ```text
-drama-sequence 스킬로 학원 로맨스 숏드라마 8화 구성과 씬별 이미지 패키지까지 만들어줘.
+drama-sequence 스킬로 학원 로맨스 숏드라마 EP.01의 캐릭터 시트와 15초 6컷 스토리보드 이미지를 만들어줘.
 ```
 
 이미지 기반 영상 준비 패키지 생성:
@@ -56,7 +56,7 @@ drama-sequence 스킬로 학원 로맨스 숏드라마 8화 구성과 씬별 이
 ```bash
 python3 scripts/drama_image_package.py package \
   --sample \
-  --scene-limit 2 \
+  --episode 1 \
   --out output/drama-sequence/smoke \
   --mock-images \
   --force
@@ -69,23 +69,30 @@ output/drama-sequence/<slug>/
   manifest.json
   imagegen_requests.jsonl
   codex_imagegen.todo.md
-  ep01/
-    ep01-main-scene.prompt.md
-    ep01-main-scene.png
+  character_sheets/
+    yunseo-character-sheet.prompt.md
+    yunseo-character-sheet.png
+    dohyun-character-sheet.prompt.md
+    dohyun-character-sheet.png
+  storyboards/
+    ep01-storyboard.prompt.md
+    ep01-storyboard.png
 ```
 
-각 씬은 같은 파일명 stem으로 저장됩니다.
+각 이미지와 프롬프트는 같은 파일명 stem으로 저장됩니다.
 
 ```text
-ep01-main-scene.prompt.md
-ep01-main-scene.png
+yunseo-character-sheet.prompt.md
+yunseo-character-sheet.png
+ep01-storyboard.prompt.md
+ep01-storyboard.png
 ```
 
-중요: `scripts/drama_image_package.py`는 실제 AI 이미지를 생성하지 않습니다. 이 스크립트는 프롬프트 파일, manifest, `imagegen_requests.jsonl`, `codex_imagegen.todo.md`, 검증용 mock PNG를 만드는 패키지 생성기입니다.
+중요: `scripts/drama_image_package.py`는 실제 AI 이미지를 생성하지 않습니다. 이 스크립트는 캐릭터 시트 프롬프트, 스토리보드 프롬프트, manifest, `imagegen_requests.jsonl`, `codex_imagegen.todo.md`, 검증용 mock PNG를 만드는 패키지 생성기입니다.
 
-실제 최종 이미지는 활성 Codex 에이전트가 `imagegen_requests.jsonl` 또는 `codex_imagegen.todo.md`의 각 프롬프트를 Codex built-in `image_gen` tool로 생성한 뒤 같은 `targetImagePath`에 복사해야 합니다. 사용자가 mock/dry-run을 요청하지 않았는데 텍스트 파일만 생성되면 완료가 아닙니다.
+실제 최종 이미지는 활성 Codex 에이전트가 `imagegen_requests.jsonl` 또는 `codex_imagegen.todo.md`의 요청을 순서대로 처리해야 합니다. 먼저 `type: "character_sheet"` 요청을 built-in `image_gen` tool로 생성하고, 스토리보드 요청 전에는 `characterSheetRefs`의 캐릭터 시트 이미지를 `view_image`로 확인한 뒤 `type: "storyboard"` 요청을 built-in `image_gen` tool로 생성해야 합니다.
 
-Codex App이 아닌 표면이거나 현재 에이전트에게 built-in `image_gen` tool이 없으면 실제 이미지 생성은 불가능합니다. 이 경우 에이전트는 이미지 생성 미완료를 명시해야 합니다.
+사용자가 mock/dry-run을 요청하지 않았는데 텍스트 파일만 생성되면 완료가 아닙니다. Codex App이 아닌 표면이거나 현재 에이전트에게 built-in `image_gen` tool이 없으면 실제 이미지 생성은 불가능하므로 이미지 생성 미완료를 명시해야 합니다.
 
 ## AI 설치 프롬프트
 
@@ -95,9 +102,9 @@ AI 에이전트에게 설치를 맡길 때는 [AI_INSTALL_PROMPT.md](AI_INSTALL_
 
 - `SKILL.md`: Codex 스킬 본문
 - `references/`: 장르, 캐릭터, 대사, 카메라 레퍼런스
-- `scripts/drama_image_package.py`: 씬별 프롬프트/이미지 패키지 생성기
+- `scripts/drama_image_package.py`: 캐릭터 시트/스토리보드 프롬프트 및 이미지 패키지 생성기
 - `tests/`: 설치 후 검증 테스트
-- `output/drama-sequence/smoke/`: 실제 이미지 생성까지 확인한 샘플 패키지
+- `output/drama-sequence/smoke/`: 오프라인 mock 이미지로 검증한 샘플 패키지
 
 ## 검증
 
