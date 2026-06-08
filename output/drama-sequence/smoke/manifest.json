@@ -1,0 +1,24 @@
+{
+  "title": "비 오는 복도",
+  "genre": "학원 로맨스",
+  "logline": "서로를 피하던 두 학생이 비 오는 복도에서 처음으로 같은 편이 된다.",
+  "sceneCount": 2,
+  "scenes": [
+    {
+      "id": "ep01-복도에서의-첫-충돌",
+      "episode": 1,
+      "sceneTitle": "복도에서의 첫 충돌",
+      "promptPath": "ep01/ep01-복도에서의-첫-충돌.prompt.md",
+      "imagePath": "ep01/ep01-복도에서의-첫-충돌.png",
+      "imagePrompt": "Use case: illustration-story\nAsset type: drama scene keyframe for video generation\nPrimary request: Create one cinematic Korean drama still for EP.01 - 복도에서의 첫 충돌.\nScene/backdrop: Korean high school hallway, rainy afternoon, fluorescent lights\nSubject: 윤서, Korean high school girl, shoulder-length wavy black hair with wispy bangs, school uniform - white blouse with navy ribbon, navy pleated skirt, white knee socks, black mary jane shoes. Round bright eyes, slight flush on cheeks. / 도현, Korean high school boy, slightly tousled brown-black hair, school uniform worn casually - blazer open, collar loosened. Athletic build, easy smile that does not always reach his eyes.\nAction/emotion: CUT 1 (0-5s): Wide hallway shot as rain patterns ripple across the window glass. CUT 2 (5-10s): Handheld crossed close-ups as they block each other's path. CUT 3 (10-15s): ECU on their eyes, silence after the short argument.\nStyle/medium: photorealistic Korean drama still\nComposition/framing: cinematic 2.35:1 feel inside a 16:9 deliverable, clear subject separation, no text areas required\nLighting/mood: ARRI Alexa tone, Korean drama color grade, emotion keywords: 오해, 긴장, 첫 인식\nText (verbatim): none\nConstraints: no watermark, no logo, no subtitles, no UI text, keep character descriptions consistent\nAvoid: extra characters, distorted hands, duplicated faces, unreadable text"
+    },
+    {
+      "id": "ep02-창가-앞-오해",
+      "episode": 2,
+      "sceneTitle": "창가 앞 오해",
+      "promptPath": "ep02/ep02-창가-앞-오해.prompt.md",
+      "imagePath": "ep02/ep02-창가-앞-오해.png",
+      "imagePrompt": "Use case: illustration-story\nAsset type: drama scene keyframe for video generation\nPrimary request: Create one cinematic Korean drama still for EP.02 - 창가 앞 오해.\nScene/backdrop: empty classroom by the window, late afternoon amber light\nSubject: 윤서, Korean high school girl, shoulder-length wavy black hair with wispy bangs, school uniform - white blouse with navy ribbon, navy pleated skirt, white knee socks, black mary jane shoes. Round bright eyes, slight flush on cheeks. / 도현, Korean high school boy, slightly tousled brown-black hair, school uniform worn casually - blazer open, collar loosened. Athletic build, easy smile that does not always reach his eyes.\nAction/emotion: CUT 1 (0-5s): Slow push-in as she notices his hidden notebook. CUT 2 (5-10s): OTS dialogue with the notebook in soft foreground bokeh. CUT 3 (10-15s): Crane pull-back as both remain in the same frame.\nStyle/medium: photorealistic Korean drama still\nComposition/framing: cinematic 2.35:1 feel inside a 16:9 deliverable, clear subject separation, no text areas required\nLighting/mood: ARRI Alexa tone, Korean drama color grade, emotion keywords: 방어, 호기심, 균열\nText (verbatim): none\nConstraints: no watermark, no logo, no subtitles, no UI text, keep character descriptions consistent\nAvoid: extra characters, distorted hands, duplicated faces, unreadable text"
+    }
+  ]
+}
