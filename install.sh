@@ -5,6 +5,15 @@ REPO_URL="${DRAMA_SEQUENCE_REPO_URL:-https://github.com/NewTurn2017/drama-sequen
 BRANCH="${DRAMA_SEQUENCE_BRANCH:-main}"
 SKILL_NAME="drama-sequence"
 INSTALL_DIR="${CODEX_HOME:-$HOME/.codex}/skills/$SKILL_NAME"
+TMP_DIR=""
+
+cleanup() {
+  if [ -n "${TMP_DIR:-}" ]; then
+    rm -rf "$TMP_DIR"
+  fi
+}
+
+trap cleanup EXIT
 
 copy_skill() {
   local source_dir="$1"
@@ -27,11 +36,9 @@ main() {
   if [ -f "SKILL.md" ] && [ -d "references" ] && [ -f "scripts/drama_image_package.py" ]; then
     source_dir="$(pwd)"
   else
-    local tmp_dir
-    tmp_dir="$(mktemp -d)"
-    trap 'rm -rf "$tmp_dir"' EXIT
-    curl -fsSL "$REPO_URL/archive/refs/heads/$BRANCH.tar.gz" | tar -xz -C "$tmp_dir"
-    source_dir="$tmp_dir/$SKILL_NAME-$BRANCH"
+    TMP_DIR="$(mktemp -d)"
+    curl -fsSL "$REPO_URL/archive/refs/heads/$BRANCH.tar.gz" | tar -xz -C "$TMP_DIR"
+    source_dir="$TMP_DIR/$SKILL_NAME-$BRANCH"
   fi
 
   copy_skill "$source_dir"
