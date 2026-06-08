@@ -2,9 +2,11 @@
 
 You are an autonomous coding agent installing the `drama-sequence` Codex skill.
 
-Goal: install the repository as a local Codex skill so the user can generate K-drama character sheets first, then create a requested episode storyboard as one 16:9 image with six detailed panels, Korean dialogue captions, and consistent characters.
+Goal: install the repository as a local Codex skill so the user can focus on a story idea first, develop it into a strong K-drama story design, generate character sheets from that design, confirm the requested scenario, then create storyboard images sequentially from that confirmed scenario as 16:9 images with six detailed panels, Korean dialogue captions, and consistent characters.
 
-Important runtime boundary: `scripts/drama_image_package.py` does not call the built-in image generator. It only creates character sheet prompts, storyboard prompts, manifests, imagegen request files, TODO files, and optional mock PNGs. If the user asks for real images, the active Codex agent must call the built-in `image_gen` tool for each `character_sheet` request first. Before a `storyboard` request, inspect each listed `characterSheetRefs` image with `view_image`, then call the built-in `image_gen` tool for the storyboard and copy the generated PNG into `targetImagePath`. Do not mark a real-image request complete after text-only package generation.
+Important workflow boundary: do not start by writing `scenario.json`, manifests, or prompt package files. First produce a story design with logline, genre/tone, setting, character relationships, character desires/flaws, requested episode goal, emotional change, and a natural-language summary of the 15-second scene. Then generate character sheets from that design, confirm the requested scenario, and only then structure it into scenario data and run the package script. Storyboards should be generated sequentially in the confirmed scenario order, not as detached one-off images.
+
+Important runtime boundary: `scripts/drama_image_package.py` does not call the built-in image generator and is not a story writer. It only creates character sheet prompts, storyboard prompts, manifests, imagegen request files, TODO files, and optional mock PNGs from an already designed scenario. If the user asks for real images, the active Codex agent must call the built-in `image_gen` tool for each `character_sheet` request first. Before a `storyboard` request, inspect each listed `characterSheetRefs` image with `view_image`, then call the built-in `image_gen` tool for the storyboard and copy the generated PNG into `targetImagePath`. Do not mark a real-image request complete after text-only package generation.
 
 Repository:
 
